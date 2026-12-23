@@ -24,12 +24,12 @@ function HeroBalloonBouquet({ side }: { side: 'left' | 'right' }) {
     side === 'left'
       ? [
           { cls: 'balloon-rose', x: -10, y: 12, scale: 1.06, label: '♡', delay: 0 },
-          { cls: 'balloon-gold', x: 32, y: -12, scale: 1.14, label: '21', delay: 0.35 },
+          { cls: 'balloon-gold', x: 32, y: -12, scale: 1.14, label: '20', delay: 0.35 },
           { cls: 'balloon-ivory', x: -42, y: 36, scale: 0.92, label: '', delay: 0.7 },
           { cls: 'balloon-blush', x: 14, y: 46, scale: 0.85, label: '✿', delay: 1.05 },
         ]
       : [
-          { cls: 'balloon-blush', x: -32, y: -10, scale: 1.12, label: '21', delay: 0.2 },
+          { cls: 'balloon-blush', x: -32, y: -10, scale: 1.12, label: '20', delay: 0.2 },
           { cls: 'balloon-lilac', x: 12, y: 10, scale: 1.02, label: '✿', delay: 0.55 },
           { cls: 'balloon-gold', x: 42, y: 36, scale: 0.9, label: '', delay: 0.9 },
           { cls: 'balloon-rose', x: -12, y: 48, scale: 0.86, label: '♡', delay: 1.2 },
@@ -230,13 +230,13 @@ export default function HeroBirthdayStage({ memories }: HeroBirthdayStageProps) 
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, delay: 0.15 }}
       >
-        <p className="eyebrow">23 DECEMBER 2026 · CELEBRATING 21</p>
+        <p className="eyebrow">23 DECEMBER 2026 · CELEBRATING 20</p>
         <h1 className="hero-sravani-name">
           <em>Sravani</em>
-          <span className="age-21-pill">21</span>
+          <span className="age-21-pill">20</span>
         </h1>
         <p className="hero-subnote">
-          Wishing you the happiest 21st filled with laughter, warm memories, and everything your
+          Wishing you the happiest 20th filled with laughter, warm memories, and everything your
           heart wishes for.
         </p>
         <a className="text-link" href="#celebrate">

@@ -37,7 +37,7 @@ const wishes = [
   ],
   [
     'Keep dreaming',
-    'I hope 21 brings you unexpected happiness, bold adventures, and everything you wish for.',
+    'I hope 20 brings you unexpected happiness, bold adventures, and everything you wish for.',
   ],
 ]
 
@@ -486,7 +486,7 @@ export default function App() {
 
       <header className="topbar">
         <a className="brand" href="#home">
-          <span className="brand-mark">🎈</span> happy 21st · sravani
+          <span className="brand-mark">🎈</span> happy 20th · sravani
         </a>
       </header>
 
@@ -499,19 +499,46 @@ export default function App() {
       <HeroBirthdayStage memories={memories} />
 
       <section id="celebrate" className="celebrate section-wrap">
-        <div className="section-heading">
-          <p className="eyebrow">
-            CHAPTER 01 · {DEFAULT_BIRTHDAY_DATE.toUpperCase()} · TURNING 21
-          </p>
-          <h2>
-            Happy 21st,
-            <br />
-            <em>Sravani.</em>
-          </h2>
-          <p>
-            Close your eyes, make your biggest 21st birthday wish, and blow out the candles on
-            your cake.
-          </p>
+        <div className="wishes-left-col">
+          <div className="section-heading">
+            <p className="eyebrow">
+              CHAPTER 01 · {DEFAULT_BIRTHDAY_DATE.toUpperCase()} · TURNING 20
+            </p>
+            <h2>
+              Happy 20th,
+              <br />
+              <em>Sravani.</em>
+            </h2>
+            <p>
+              Close your eyes, make your biggest 20th birthday wish, and blow out the candles on
+              your cake.
+            </p>
+          </div>
+
+          <Tilt3DCard
+            className="wishes-keepsake-card celebrate-keepsake-card"
+            baseRotateZ={2}
+            maxTilt={11}
+          >
+            <div className="cake-polaroid-tape" aria-hidden="true" />
+            <div className="wishes-keepsake-photo depth-layer-mid">
+              <img
+                src="/assets/celebrate-balloon-memories.jpg"
+                alt="Sravani smiling while admiring hanging polaroid memories with purple and white balloons"
+              />
+              <button
+                type="button"
+                className="photo-heart depth-layer-front"
+                aria-label="Send birthday heart"
+                onClick={(e) => emitCelebration('heart', e.clientX, e.clientY)}
+              >
+                ♡
+              </button>
+            </div>
+            <p className="wishes-keepsake-caption depth-layer-low">
+              Every hanging memory glowing in warmth ♡
+            </p>
+          </Tilt3DCard>
         </div>
 
         <motion.div
@@ -555,7 +582,7 @@ export default function App() {
                         />
                       </div>
                       <div className="cake-polaroid-tag depth-layer-front">
-                        <span>✿ 21st Wish Moment · Sravani ♡</span>
+                        <span>✿ 20th Wish Moment · Sravani ♡</span>
                       </div>
                     </Tilt3DCard>
                   </div>
@@ -586,11 +613,11 @@ export default function App() {
               </>
             )}
           </div>
-          <div className="cake-stars">✦　21　✦</div>
-          <h3>{candlesLit ? 'Make a wish, Sravani.' : 'Happy 21st, Sravani!'}</h3>
+          <div className="cake-stars">✦　20　✦</div>
+          <h3>{candlesLit ? 'Make a wish, Sravani.' : 'Happy 20th, Sravani!'}</h3>
           <p>
             {candlesLit
-              ? 'Think of something wonderful for year 21. And yes, wishing for unlimited snacks still counts.'
+              ? 'Think of something wonderful for year 20. And yes, wishing for unlimited snacks still counts.'
               : 'Wish made! Look at that brightest birthday smile. ♡'}
           </p>
           <div className="cake-actions">
@@ -608,7 +635,7 @@ export default function App() {
       <section id="wishes" className="wishes section-wrap">
         <div className="wishes-left-col">
           <div className="section-heading">
-            <p className="eyebrow">CHAPTER 02 · FOR YEAR 21</p>
+            <p className="eyebrow">CHAPTER 02 · FOR YEAR 20</p>
             <h2>
               Little things I
               <br />
@@ -633,7 +660,7 @@ export default function App() {
               </button>
             </div>
             <p className="wishes-keepsake-caption depth-layer-low">
-              Sending you a heart full of 21st wishes ♡
+              Sending you a heart full of 20th wishes ♡
             </p>
           </Tilt3DCard>
         </div>
@@ -664,14 +691,51 @@ export default function App() {
       </section>
 
       <footer className="footer section-wrap">
-        <div className="footer-star-3d" aria-hidden="true">
-          🎈
+        <div className="footer-keepsake-stage">
+          <motion.span
+            className="footer-float-balloon fb-left balloon-lilac"
+            animate={{ y: [0, -10, 0], rotate: [-4, 4, -4] }}
+            transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut' }}
+            aria-hidden="true"
+          >
+            <span className="balloon-shine" />
+          </motion.span>
+
+          <Tilt3DCard className="footer-arch-card" maxTilt={11}>
+            <div className="footer-arch-photo depth-layer-mid">
+              <img
+                src="/assets/footer-tiara-smile.jpg"
+                alt="Sravani wearing her birthday tiara and smiling while reading her card"
+              />
+              <button
+                type="button"
+                className="photo-heart depth-layer-front"
+                aria-label="Celebrate with confetti"
+                onClick={(e) => emitCelebration('firework', e.clientX, e.clientY)}
+              >
+                ♡
+              </button>
+            </div>
+            <div className="footer-arch-ribbon depth-layer-front">
+              <span>✿ Keep this smile always, Sravani ♡</span>
+            </div>
+          </Tilt3DCard>
+
+          <motion.span
+            className="footer-float-balloon fb-right balloon-rose"
+            animate={{ y: [0, -12, 0], rotate: [4, -4, 4] }}
+            transition={{ duration: 4.6, delay: 0.4, repeat: Infinity, ease: 'easeInOut' }}
+            aria-hidden="true"
+          >
+            <span className="balloon-shine" />
+          </motion.span>
         </div>
+
         <p className="eyebrow">ONE LAST CHEER</p>
         <h2>
           Happy Birthday, <em>Sravani.</em>
         </h2>
-        <p>Here&apos;s to turning 21 and every unforgettable memory ahead.</p>
+        <p>Here&apos;s to turning 20 and every unforgettable memory ahead.</p>
         <div className="footer-actions">
           <button className="outline-button" onClick={launchPartyCelebration}>
             Celebrate with confetti <Sparkles size={15} />
@@ -679,7 +743,7 @@ export default function App() {
         </div>
         <div className="footer-line" />
         <span>Made with a whole lot of love for Sravani · 23 December 2026 ♡</span>
-        <span className="footer-year">HAPPY 21ST BIRTHDAY · 2026</span>
+        <span className="footer-year">HAPPY 20TH BIRTHDAY · 2026</span>
       </footer>
 
       <CustomizeModal
