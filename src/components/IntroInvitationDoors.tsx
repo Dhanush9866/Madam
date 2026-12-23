@@ -8,7 +8,7 @@ interface IntroInvitationDoorsProps {
 }
 
 /**
- * Full-screen interactive 3D double-door birthday invitation sealed with a "21" crest & satin ribbon.
+ * Full-screen interactive 3D double-door birthday invitation sealed with a "20" crest & satin ribbon.
  * Opens instantly with zero WebGL startup delay and parts smoothly in 3D perspective when tapped.
  */
 export default function IntroInvitationDoors({
@@ -72,7 +72,7 @@ export default function IntroInvitationDoors({
             aria-hidden="true"
           />
 
-          {/* Center Invitation Typography + 21 Gold Seal + CTA */}
+          {/* Center Invitation Typography + 20 Gold Seal + CTA */}
           <motion.div
             className="intro-door-content"
             animate={{
@@ -88,15 +88,15 @@ export default function IntroInvitationDoors({
               onClick={onOpen}
               whileHover={{ scale: 1.07 }}
               whileTap={{ scale: 0.94 }}
-              aria-label="Tap 21 seal to open invitation"
+              aria-label="Tap 20 seal to open invitation"
             >
               <span className="seal-ring" />
-              <span className="seal-num">21</span>
+              <span className="seal-num">20</span>
             </motion.button>
 
             <p className="eyebrow">23 DECEMBER 2026 · AN INVITATION FOR YOU</p>
             <h1>
-              Happy 21st Birthday
+              Happy 20th Birthday
               <br />
               <em>Sravani</em>
             </h1>

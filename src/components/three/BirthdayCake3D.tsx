@@ -4,7 +4,7 @@ import { Canvas, useFrame } from '@react-three/fiber'
 import { Float, Sparkles } from '@react-three/drei'
 import {
   createCakePlaqueTexture,
-  createDigit1Geometry,
+  createDigit0Geometry,
   createDigit2Geometry,
   createFlameGeometry,
   createHeartGeometry,
@@ -201,7 +201,7 @@ function PatisserieCake({
 
   const heartGeo = useMemo(() => createHeartGeometry(0.16, 0.05, 0.07), [])
   const digit2Geo = useMemo(() => createDigit2Geometry(0.09), [])
-  const digit1Geo = useMemo(() => createDigit1Geometry(0.09), [])
+  const digit0Geo = useMemo(() => createDigit0Geometry(0.09), [])
   const flameGeo = useMemo(() => createFlameGeometry(), [])
   const plaqueTex = useMemo(() => createCakePlaqueTexture('Sravani'), [])
 
@@ -209,11 +209,11 @@ function PatisserieCake({
     return () => {
       heartGeo.dispose()
       digit2Geo.dispose()
-      digit1Geo.dispose()
+      digit0Geo.dispose()
       flameGeo.dispose()
       plaqueTex.dispose()
     }
-  }, [heartGeo, digit2Geo, digit1Geo, flameGeo, plaqueTex])
+  }, [heartGeo, digit2Geo, digit0Geo, flameGeo, plaqueTex])
 
   const bottomPearls = useMemo(
     () =>
@@ -256,7 +256,7 @@ function PatisserieCake({
       d.rotY += d.vel * dt
       d.vel *= Math.pow(0.92, dt * 60)
       if (!reducedMotion && Math.abs(d.vel) < 0.08) {
-        // Gentle front-facing sway so "21" & "Sravani" stay clearly readable
+        // Gentle front-facing sway so "20" & "Sravani" stay clearly readable
         const targetIdleY = Math.sin(t * 0.6) * 0.3 + spinBoostRef.current * 0.5
         d.rotY = THREE.MathUtils.lerp(d.rotY, targetIdleY, dt * 1.6)
       }
@@ -409,14 +409,14 @@ function PatisserieCake({
           </mesh>
         ))}
 
-        {/* Centerpiece 3D Golden "21" Number Toppers with Candle Flames */}
+        {/* Centerpiece 3D Golden "20" Number Toppers with Candle Flames */}
         <group position={[0, 0.72, 0.04]}>
           {/* Digit "2" */}
-          <mesh position={[-0.2, 0.14, 0]}>
+          <mesh position={[-0.22, 0.14, 0]}>
             <cylinderGeometry args={[0.014, 0.014, 0.28, 10]} />
             <meshStandardMaterial color="#e5b363" metalness={0.82} roughness={0.2} />
           </mesh>
-          <mesh geometry={digit2Geo} position={[-0.2, 0.44, 0]} scale={0.95}>
+          <mesh geometry={digit2Geo} position={[-0.22, 0.44, 0]} scale={0.95}>
             <meshPhysicalMaterial
               color="#f6c87a"
               emissive="#c4741d"
@@ -427,19 +427,19 @@ function PatisserieCake({
             />
           </mesh>
           <FlameWithSmoke
-            position={[-0.2, 0.79, 0]}
+            position={[-0.22, 0.79, 0]}
             lit={candlesLit}
             index={2}
             flameGeo={flameGeo}
             reducedMotion={reducedMotion}
           />
 
-          {/* Digit "1" */}
-          <mesh position={[0.19, 0.14, 0]}>
+          {/* Digit "0" */}
+          <mesh position={[0.22, 0.14, 0]}>
             <cylinderGeometry args={[0.014, 0.014, 0.28, 10]} />
             <meshStandardMaterial color="#e5b363" metalness={0.82} roughness={0.2} />
           </mesh>
-          <mesh geometry={digit1Geo} position={[0.19, 0.44, 0]} scale={0.95}>
+          <mesh geometry={digit0Geo} position={[0.22, 0.44, 0]} scale={0.95}>
             <meshPhysicalMaterial
               color="#f6c87a"
               emissive="#c4741d"
@@ -450,7 +450,7 @@ function PatisserieCake({
             />
           </mesh>
           <FlameWithSmoke
-            position={[0.19, 0.79, 0]}
+            position={[0.22, 0.79, 0]}
             lit={candlesLit}
             index={3}
             flameGeo={flameGeo}

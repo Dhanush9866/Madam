@@ -192,22 +192,15 @@ export function createDigit2Geometry(depth = 0.09): THREE.ExtrudeGeometry {
 }
 
 /**
- * Creates a sculpted 3D "1" digit topper geometry centered at origin.
+ * Creates a sculpted 3D "0" digit topper geometry centered at origin.
  */
-export function createDigit1Geometry(depth = 0.09): THREE.ExtrudeGeometry {
+export function createDigit0Geometry(depth = 0.09): THREE.ExtrudeGeometry {
   const shape = new THREE.Shape()
-  shape.moveTo(-0.15, -0.31)
-  shape.lineTo(0.16, -0.31)
-  shape.lineTo(0.16, -0.21)
-  shape.lineTo(0.06, -0.21)
-  shape.lineTo(0.06, 0.32)
-  shape.lineTo(-0.04, 0.32)
-  shape.lineTo(-0.16, 0.19)
-  shape.lineTo(-0.1, 0.11)
-  shape.lineTo(-0.04, 0.18)
-  shape.lineTo(-0.04, -0.21)
-  shape.lineTo(-0.15, -0.21)
-  shape.closePath()
+  shape.absellipse(0, 0, 0.2, 0.32, 0, Math.PI * 2, false, 0)
+
+  const hole = new THREE.Path()
+  hole.absellipse(0, 0, 0.095, 0.21, 0, Math.PI * 2, true, 0)
+  shape.holes.push(hole)
 
   const geom = new THREE.ExtrudeGeometry(shape, {
     depth,
@@ -216,7 +209,7 @@ export function createDigit1Geometry(depth = 0.09): THREE.ExtrudeGeometry {
     steps: 1,
     bevelSize: 0.018,
     bevelThickness: 0.022,
-    curveSegments: 16,
+    curveSegments: 36,
   })
   geom.center()
   geom.computeVertexNormals()

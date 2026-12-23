@@ -1,5 +1,5 @@
 /**
- * Easy-to-edit default content for Sravani's 21st Birthday Site.
+ * Easy-to-edit default content for Sravani's 20th Birthday Site.
  *
  * To bake your own files permanently into a deployed build:
  * 1. Place your audio file at: public/assets/birthday-music.mp3
@@ -64,6 +64,7 @@ export const DEFAULT_LETTER: LetterConfig = {
     'Enta mandi vachina, entha mandi vellina, nee kosam naa life lo oka special place eppatiki untundhi. Aa place ni evaru teesukoleru, evaru replace cheyyaleru.❤️',
     'Once again, Happiest Birthday Madam! 🎂🦋',
     'Eppudu navvuthu undu, happy ga undu. 😂❤️',
+    'Birthday ki nenu neetho lekapovochu but nenu eppudu ne low times lo neku thodu ga unta ni marchipoku ❤️🤗 '
   ],
   signature: 'With lots of love and friendship! ❤️',
 }
